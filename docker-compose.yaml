@@ -1,0 +1,20 @@
+version: "3.8"
+
+services:
+    app:
+        build: .
+        container_name: chain_opera
+        env_file:
+            - .env
+        restart: "no"
+        volumes:
+            - ./data:/app/data
+            - ./private_keys.txt:/app/private_keys.txt
+            - ./proxies.txt:/app/proxies.txt
+            - ./prompts.txt:/app/prompts.txt
+            - ./logs:/app/logs
+        stop_grace_period: 1m
+        stop_signal: SIGINT
+        init: true
+        stdin_open: true
+        tty: true
